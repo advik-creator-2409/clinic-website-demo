@@ -44,8 +44,13 @@
     --sticky-h:64px;
     --safe-b:env(safe-area-inset-bottom, 0px);
   }
+  /* mobile body copy: comfortable size + line-height per spec */
+  @media (max-width:767px){
+    body{font-size:16px;}
+  }
   *,*::before,*::after{box-sizing:border-box;}
-  html{-webkit-text-size-adjust:100%; scroll-behavior:smooth; scroll-padding-top:76px;}
+  html{-webkit-text-size-adjust:100%; scroll-behavior:smooth; scroll-padding-top:76px;
+    scroll-snap-type:y proximity;}
   body{
     margin:0;
     font-family:'Inter',sans-serif;
@@ -66,6 +71,7 @@
 
   @media (prefers-reduced-motion: reduce){
     *{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; scroll-behavior:auto !important;}
+    html{scroll-snap-type:none;}
   }
   :focus-visible{outline:2.5px solid var(--gold-bright); outline-offset:3px; border-radius:4px;}
 
@@ -75,9 +81,11 @@
   }
   .skip-link:focus{top:1rem;}
 
-  .container{max-width:var(--container); margin:0 auto; padding:0 1.15rem;}
-  @media (min-width:600px){ .container{padding:0 1.75rem;} }
-  @media (min-width:1024px){ .container{padding:0 2.5rem;} }
+  /* fluid side margin — a single source of truth so every section
+     (hero, services, about, doctors, testimonials, contact, footer)
+     gets identically generous breathing room from the edge, scaling
+     smoothly with viewport instead of jumping at fixed breakpoints */
+  .container{max-width:var(--container); margin:0 auto; padding:0 clamp(1.5rem, 6vw, 4rem);}
 
   .eyebrow{
     font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:.68rem; letter-spacing:.12em;
@@ -86,19 +94,29 @@
   .eyebrow::before{content:""; width:16px; height:1.5px; background:var(--gold); display:inline-block; flex:none;}
   .on-dark .eyebrow{color:var(--gold-bright);}
 
-  .section{padding:3.4rem 0;}
+  /* ============ SCROLL SNAP (Instagram-style, gentle) ============
+     Proximity snapping only pulls the page into place when you're
+     already near a section boundary — a deliberate scroll settles
+     softly into the next section; a fast flick can still sail past
+     it. Snap points sit on each full section, not on every card. */
+  .hero, .section, .cta-band, footer{
+    scroll-snap-align:start;
+    scroll-snap-stop:normal;
+    scroll-margin-top:60px;
+  }
+
+  .section{padding:3.75rem 0;}
   @media (min-width:768px){ .section{padding:4.6rem 0;} }
   @media (min-width:1024px){ .section{padding:5.5rem 0;} }
-  .section-head{max-width:640px; margin-bottom:2.2rem;}
-  @media (min-width:768px){ .section-head{margin-bottom:3rem;} }
-  .section-head h2{font-size:clamp(1.55rem,5.6vw,2.6rem); line-height:1.16; margin-top:.7rem;}
-  .section-head p{color:var(--slate); font-size:.98rem; margin-top:.9rem;}
+  .section-head{max-width:640px; margin-bottom:2.5rem;}  @media (min-width:768px){ .section-head{margin-bottom:3rem;} }
+  .section-head h2{font-size:clamp(1.5rem,6.2vw,2.6rem); line-height:1.22; margin-top:.85rem; max-width:19ch;}
+  .section-head p{color:var(--slate); font-size:1rem; line-height:1.6; margin-top:1rem; max-width:34ch;}
   .on-dark .section-head p{color:var(--mist);}
 
   /* ============ BUTTONS ============ */
   .btn{
     display:inline-flex; align-items:center; justify-content:center; gap:.5rem;
-    min-height:var(--tap); padding:.7rem 1.4rem; border-radius:var(--r-full); font-weight:600; font-size:.92rem;
+    min-height:52px; padding:.7rem 1.4rem; border-radius:var(--r-full); font-weight:600; font-size:.92rem;
     border:1.5px solid transparent; transition:transform .18s var(--ease), box-shadow .18s var(--ease), background .18s var(--ease), border-color .18s var(--ease), color .18s var(--ease);
     white-space:nowrap;
   }
@@ -114,16 +132,28 @@
   .btn-block{width:100%;}
   @media (hover:hover){ .btn:hover{transform:translateY(-2px);} }
 
+  /* secondary/lower-emphasis CTA — used to keep one clear primary action */
+  .btn-secondary{
+    background:transparent; border-color:var(--line); color:var(--ink); font-size:.88rem; min-height:48px; padding:.6rem 1.2rem;
+  }
+  .btn-secondary:hover{border-color:var(--gold);}
+  .on-dark .btn-secondary{border-color:var(--line-dark); color:var(--mist);}
+  .on-dark .btn-secondary:hover{border-color:var(--gold-bright); color:var(--gold-bright);}
+  .hero .btn-secondary{border-color:var(--line-dark); color:var(--mist);}
+  .hero .btn-secondary:hover{border-color:var(--gold-bright); color:var(--gold-bright);}
+
   /* ============ NAV ============ */
   header{
     position:sticky; top:0; z-index:100; background:rgba(14,43,39,.97); backdrop-filter:blur(10px);
     border-bottom:1px solid var(--line-dark);
   }
-  .nav{display:flex; align-items:center; justify-content:space-between; padding:.85rem 0; gap:.75rem;}
-  .brand{display:flex; align-items:center; gap:.6rem; font-family:'Fraunces',serif; font-weight:600; font-size:1.02rem; color:var(--paper); min-width:0;}
-  .brand .mark{flex:none; width:32px; height:32px; border-radius:9px; background:var(--ink-soft); display:flex; align-items:center; justify-content:center; border:1px solid var(--line-dark);}
-  .brand .mark svg{width:17px; height:17px;}
-  .brand span{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .nav{display:flex; align-items:center; justify-content:space-between; padding:.7rem 0; gap:.6rem; min-height:60px;}
+  .brand{display:flex; align-items:center; gap:.55rem; font-family:'Fraunces',serif; font-weight:600; font-size:.92rem; color:var(--paper); min-width:0;}
+  @media (min-width:480px){ .brand{font-size:1.02rem;} }
+  .brand .mark{flex:none; width:30px; height:30px; border-radius:8px; background:var(--ink-soft); display:flex; align-items:center; justify-content:center; border:1px solid var(--line-dark);}
+  .brand .mark svg{width:15px; height:15px;}
+  .brand span{overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:44vw;}
+  @media (min-width:480px){ .brand span{max-width:none;} }
   .nav-links{display:none; align-items:center; gap:1.9rem;}
   .nav-links a{color:var(--mist); font-size:.92rem; font-weight:500; position:relative; padding:.2rem 0;}
   .nav-links a::after{content:""; position:absolute; left:0; bottom:-3px; width:0; height:1.5px; background:var(--gold-bright); transition:width .2s var(--ease);}
@@ -170,33 +200,47 @@
   }
   .hero-grid{
     display:grid; grid-template-columns:1fr; gap:2.2rem; align-items:center;
-    padding:2.2rem 0 2.6rem; position:relative;
+    padding:2.75rem 0 3rem; position:relative;
   }
   @media (min-width:1024px){
     .hero-grid{grid-template-columns:1.05fr .95fr; gap:3.5rem; padding:3.4rem 0 4.6rem;}
   }
-  .hero-eyebrow-row{display:flex; align-items:center; gap:.8rem; margin-bottom:1.2rem; flex-wrap:wrap;}
+  .hero-eyebrow-row{display:flex; align-items:center; gap:.8rem; margin-bottom:1.4rem; flex-wrap:wrap;}
   .rating-pill{display:inline-flex; align-items:center; gap:.35rem; background:var(--ink-soft); border:1px solid var(--line-dark); padding:.32rem .75rem; border-radius:var(--r-full); font-size:.76rem; font-weight:600;}
   .rating-pill svg{width:12px; height:12px; color:var(--gold-bright); fill:var(--gold-bright);}
-  .hero h1{font-size:clamp(1.85rem,7.4vw,3.4rem); line-height:1.1; letter-spacing:-.01em;}
-  @media (min-width:1024px){ .hero h1{max-width:12ch;} }
-  .hero h1 em{font-style:italic; color:var(--gold-bright);}
-  .hero-sub{margin-top:1.1rem; font-size:1rem; color:var(--mist); max-width:42ch; line-height:1.62;}
-  .hero-actions{display:flex; gap:.7rem; margin-top:1.7rem; flex-wrap:wrap;}
-  .hero-actions .btn{flex:1 1 auto;}
-  @media (min-width:480px){ .hero-actions .btn{flex:0 1 auto;} }
-  .hero-trust{display:grid; grid-template-columns:repeat(3,1fr); gap:.9rem; margin-top:2.1rem; padding-top:1.6rem; border-top:1px solid var(--line-dark);}
-  @media (min-width:1024px){ .hero-trust{display:flex; gap:2.1rem; border-top:none; padding-top:0; margin-top:2.6rem;} }
-  .hero-trust-item{display:flex; flex-direction:column; gap:.15rem;}
-  .hero-trust-item .num{font-family:'Fraunces',serif; font-size:1.18rem; font-weight:600; color:var(--paper);}
-  @media (min-width:600px){ .hero-trust-item .num{font-size:1.4rem;} }
-  .hero-trust-item .label{font-family:'IBM Plex Mono',monospace; font-size:.62rem; letter-spacing:.06em; text-transform:uppercase; color:var(--mist);}
 
-  .hero-art{position:relative; display:flex; align-items:center; justify-content:center;}
+  /* mobile: a smaller, tightly-controlled headline that reads in 2–3 clean lines */
+  .hero h1{font-size:1.9rem; line-height:1.25; letter-spacing:-.005em; max-width:15ch;}
+  @media (min-width:480px){ .hero h1{font-size:2.15rem;} }
+  @media (min-width:768px){ .hero h1{font-size:2.6rem; line-height:1.15;} }
+  @media (min-width:1024px){ .hero h1{font-size:clamp(2.6rem,4.4vw,3.4rem); max-width:12ch; line-height:1.1;} }
+  .hero h1 em{font-style:italic; color:var(--gold-bright);}
+
+  .hero-sub{margin-top:1.35rem; font-size:1rem; color:var(--mist); max-width:32ch; line-height:1.65;}
+  @media (min-width:768px){ .hero-sub{max-width:42ch;} }
+  @media (min-width:1024px){ .hero-sub{margin-top:1.1rem;} }
+  .hero-sub-full{display:none;}
+  @media (min-width:768px){ .hero-sub-short{display:none;} .hero-sub-full{display:inline;} }
+
+  .hero-actions{display:flex; align-items:center; gap:1rem; margin-top:2rem; flex-wrap:wrap;}
+  @media (min-width:1024px){ .hero-actions{margin-top:1.7rem;} }
+
+  .hero-trust{display:flex; flex-direction:column; gap:1.1rem; margin-top:2.6rem; padding-top:1.8rem; border-top:1px solid var(--line-dark);}
+  @media (min-width:600px){ .hero-trust{flex-direction:row; flex-wrap:wrap; gap:1.6rem 2.4rem;} }
+  @media (min-width:1024px){ .hero-trust{border-top:none; padding-top:0; margin-top:2.6rem;} }
+  .hero-trust-item{display:flex; align-items:baseline; gap:.55rem;}
+  @media (min-width:600px){ .hero-trust-item{flex-direction:column; align-items:flex-start; gap:.2rem;} }
+  .hero-trust-item .num{font-family:'Fraunces',serif; font-size:1.2rem; font-weight:600; color:var(--paper); flex:none;}
+  @media (min-width:600px){ .hero-trust-item .num{font-size:1.4rem;} }
+  .hero-trust-item .label{font-family:'IBM Plex Mono',monospace; font-size:.68rem; letter-spacing:.05em; text-transform:uppercase; color:var(--mist);}
+
+  .hero-art{position:relative; display:flex; align-items:center; justify-content:center; margin-top:.5rem;}
+  @media (min-width:1024px){ .hero-art{margin-top:0;} }
   .hero-art-panel{
     background:var(--ink-soft); border:1px solid var(--line-dark); border-radius:var(--r-lg);
-    padding:1rem; width:100%; max-width:420px; aspect-ratio:1/0.86; position:relative; box-shadow:var(--shadow-lg); margin:0 auto;
+    padding:1rem; width:100%; max-width:340px; aspect-ratio:1/0.86; position:relative; box-shadow:var(--shadow-lg); margin:0 auto;
   }
+  @media (min-width:1024px){ .hero-art-panel{max-width:420px;} }
   .hero-art svg{width:100%; height:100%;}
   .callout-label{font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:.02em;}
   .callout-dot{fill:var(--gold-bright);}
@@ -204,31 +248,46 @@
   .pulse-line{stroke:var(--gold-bright); stroke-width:2; fill:none; stroke-linecap:round; stroke-linejoin:round;}
   .rangoli-dot{fill:var(--mist); opacity:.55;}
 
-  /* ============ STRIP ============ */
-  .strip{background:var(--sage); border-bottom:1px solid var(--line); padding:.85rem 0;}
-  .strip-row{
-    display:flex; align-items:center; gap:1.6rem; overflow-x:auto; -webkit-overflow-scrolling:touch;
-    font-family:'IBM Plex Mono',monospace; font-size:.68rem; letter-spacing:.05em; text-transform:uppercase; color:var(--slate);
-    scrollbar-width:none;
+  /* ============ STRIP (continuous marquee) ============ */
+  .strip{background:var(--sage); border-bottom:1px solid var(--line); padding:.85rem 0; overflow:hidden;}
+  .marquee{
+    width:100%; overflow:hidden;
+    -webkit-mask-image:linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%);
+    mask-image:linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%);
   }
-  .strip-row::-webkit-scrollbar{display:none;}
-  .strip-row span{display:flex; align-items:center; gap:.4rem; flex:none;}
+  .marquee-track{
+    display:flex; align-items:center; width:max-content;
+    animation:marquee-scroll 26s linear infinite;
+  }
+  .marquee:hover .marquee-track, .marquee:focus-within .marquee-track{ animation-play-state:paused; }
+  .strip-row{
+    display:flex; align-items:center; gap:2.2rem; flex:none; padding-right:2.2rem;
+    font-family:'IBM Plex Mono',monospace; font-size:.68rem; letter-spacing:.05em; text-transform:uppercase; color:var(--slate);
+  }
+  .strip-row span{display:flex; align-items:center; gap:.4rem; flex:none; white-space:nowrap;}
   .strip-row svg{width:13px; height:13px; color:var(--gold); flex:none;}
-  @media (min-width:900px){ .strip-row{justify-content:center; overflow:visible;} }
+  @keyframes marquee-scroll{
+    from{ transform:translateX(0); }
+    to{ transform:translateX(-50%); }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .marquee-track{ animation:none; }
+    .marquee{ overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  }
 
   /* ============ SERVICES ============ */
-  .services-grid{display:grid; grid-template-columns:1fr; gap:1rem;}
+  .services-grid{display:grid; grid-template-columns:1fr; gap:1.15rem;}
   @media (min-width:600px){ .services-grid{grid-template-columns:repeat(2,1fr);} }
   @media (min-width:1024px){ .services-grid{grid-template-columns:repeat(3,1fr); gap:1.3rem;} }
   .service-card{
-    background:var(--card); border:1px solid var(--line); border-radius:var(--r-md); padding:1.5rem;
+    background:var(--card); border:1px solid var(--line); border-radius:var(--r-md); padding:1.6rem 1.5rem;
     transition:transform .22s var(--ease), box-shadow .22s var(--ease), border-color .22s var(--ease);
   }
   @media (hover:hover){ .service-card:hover{transform:translateY(-4px); box-shadow:var(--shadow-md); border-color:var(--gold-soft);} }
-  .service-icon{width:44px; height:44px; border-radius:var(--r-sm); background:var(--gold-soft); display:flex; align-items:center; justify-content:center; margin-bottom:1.05rem;}
+  .service-icon{width:44px; height:44px; border-radius:var(--r-sm); background:var(--gold-soft); display:flex; align-items:center; justify-content:center; margin-bottom:1.1rem;}
   .service-icon svg{width:22px; height:22px; color:var(--gold);}
-  .service-card h3{font-size:1.08rem; margin-bottom:.5rem;}
-  .service-card p{color:var(--slate); font-size:.91rem;}
+  .service-card h3{font-size:1.08rem; margin-bottom:.55rem; line-height:1.3;}
+  .service-card p{color:var(--slate); font-size:.95rem; line-height:1.55;}
 
   /* ============ ABOUT ============ */
   .about{background:var(--card); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
@@ -246,10 +305,10 @@
   .check-item p{color:var(--slate); font-size:.91rem;}
 
   /* ============ DOCTORS ============ */
-  .doctors-grid{display:grid; grid-template-columns:1fr; gap:1rem;}
+  .doctors-grid{display:grid; grid-template-columns:1fr; gap:1.15rem;}
   @media (min-width:600px){ .doctors-grid{grid-template-columns:repeat(2,1fr);} }
   @media (min-width:1024px){ .doctors-grid{grid-template-columns:repeat(4,1fr); gap:1.3rem;} }
-  .doctor-card{background:var(--card); border:1px solid var(--line); border-radius:var(--r-md); padding:1.5rem; text-align:left;}
+  .doctor-card{background:var(--card); border:1px solid var(--line); border-radius:var(--r-md); padding:1.6rem 1.5rem; text-align:left;}
   .avatar{
     width:58px; height:58px; border-radius:50%; display:flex; align-items:center; justify-content:center;
     font-family:'Fraunces',serif; font-weight:600; font-size:1.18rem; color:var(--paper); margin-bottom:1rem; flex:none;
@@ -258,19 +317,19 @@
   .avatar.g2{background:linear-gradient(135deg,#B0722A,#CC8A34);}
   .avatar.g3{background:linear-gradient(135deg,#4A5A52,#7C8F84);}
   .avatar.g4{background:linear-gradient(135deg,#204E46,#B0722A);}
-  .doctor-card h3{font-size:1.05rem; margin-bottom:.15rem;}
-  .doctor-role{font-family:'IBM Plex Mono',monospace; font-size:.66rem; letter-spacing:.04em; text-transform:uppercase; color:var(--gold); display:block; margin-bottom:.85rem; line-height:1.5;}
-  .doctor-card p{color:var(--slate); font-size:.88rem;}
-  .doctor-note{margin-top:1.6rem; font-size:.8rem; color:var(--slate); text-align:center;}
+  .doctor-card h3{font-size:1.05rem; margin-bottom:.2rem;}
+  .doctor-role{font-family:'IBM Plex Mono',monospace; font-size:.66rem; letter-spacing:.04em; text-transform:uppercase; color:var(--gold); display:block; margin-bottom:.9rem; line-height:1.55;}
+  .doctor-card p{color:var(--slate); font-size:.93rem; line-height:1.55;}
+  .doctor-note{margin-top:1.8rem; font-size:.8rem; color:var(--slate); text-align:center; line-height:1.5;}
 
   /* ============ TESTIMONIALS ============ */
   .testimonials{background:var(--ink); color:var(--paper);}
-  .testi-grid{display:grid; grid-template-columns:1fr; gap:1rem;}
+  .testi-grid{display:grid; grid-template-columns:1fr; gap:1.15rem;}
   @media (min-width:768px){ .testi-grid{grid-template-columns:repeat(3,1fr); gap:1.3rem;} }
-  .testi-card{background:var(--ink-soft); border:1px solid var(--line-dark); border-radius:var(--r-md); padding:1.5rem;}
-  .testi-stars{display:flex; gap:.2rem; margin-bottom:.9rem;}
+  .testi-card{background:var(--ink-soft); border:1px solid var(--line-dark); border-radius:var(--r-md); padding:1.6rem 1.5rem;}
+  .testi-stars{display:flex; gap:.2rem; margin-bottom:1rem;}
   .testi-stars svg{width:14px; height:14px; color:var(--gold-bright); fill:var(--gold-bright);}
-  .testi-quote{font-size:.96rem; line-height:1.58; color:var(--paper);}
+  .testi-quote{font-size:1rem; line-height:1.62; color:var(--paper);}
   .testi-foot{display:flex; align-items:center; gap:.75rem; margin-top:1.3rem;}
   .testi-foot .avatar{width:36px; height:36px; font-size:.8rem; margin-bottom:0;}
   .testi-name{font-weight:600; font-size:.88rem;}
@@ -282,9 +341,8 @@
   @media (min-width:768px){ .cta-band-inner{flex-direction:row; align-items:center; justify-content:space-between; padding:2.8rem 0;} }
   .cta-band h2{font-size:clamp(1.4rem,5vw,2rem); line-height:1.2;}
   .cta-band p{color:#3E2A0F; margin-top:.5rem; font-size:.94rem; max-width:44ch;}
-  .cta-band-actions{display:flex; gap:.7rem; flex-wrap:wrap; width:100%;}
-  @media (min-width:600px){ .cta-band-actions{width:auto;} }
-  .cta-band-actions .btn{flex:1 1 auto; background:var(--ink); color:var(--paper);}
+  .cta-band-actions{display:flex; gap:.8rem; flex-wrap:wrap;}
+  .cta-band-actions .btn{background:var(--ink); color:var(--paper);}
   .cta-band-actions .btn:hover{background:var(--ink-soft);}
   .cta-band-actions .btn.btn-whatsapp{background:var(--whatsapp); color:#fff;}
 
@@ -343,24 +401,25 @@
   .footer-bottom .disclaimer{color:#6E8079;}
 
   /* ============ STICKY MOBILE CTA ============ */
+  /* compact wayfinding strip — not a big block: ~64px tall, icon + label inline */
   .sticky-cta{
     position:fixed; left:0; right:0; bottom:0; z-index:150;
-    display:grid; grid-template-columns:1fr 1fr 1.3fr;
-    background:var(--card); border-top:1px solid var(--line); box-shadow:0 -8px 24px rgba(14,43,39,.12);
-    padding:.5rem .6rem calc(.5rem + var(--safe-b));
-    gap:.5rem;
+    display:grid; grid-template-columns:1fr 1fr 1.15fr;
+    background:var(--card); border-top:1px solid var(--line); box-shadow:0 -6px 18px rgba(14,43,39,.10);
+    padding:.5rem .5rem calc(.5rem + var(--safe-b));
   }
   .sticky-cta a{
-    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.2rem;
-    min-height:52px; border-radius:var(--r-sm); font-size:.7rem; font-weight:700; text-align:center; line-height:1.15;
+    display:flex; align-items:center; justify-content:center; gap:.4rem;
+    min-height:44px; border-radius:var(--r-sm); font-size:.76rem; font-weight:600; text-align:center; line-height:1.1;
   }
-  .sticky-cta a svg{width:19px; height:19px;}
-  .sticky-cta .sc-call{color:var(--ink); background:var(--sage);}
-  .sticky-cta .sc-whatsapp{color:#fff; background:var(--whatsapp);}
-  .sticky-cta .sc-book{color:var(--ink); background:var(--gold-bright);}
+  .sticky-cta a + a{margin-left:.4rem;}
+  .sticky-cta a svg{width:16px; height:16px; flex:none;}
+  .sticky-cta .sc-call{color:var(--ink-soft);}
+  .sticky-cta .sc-whatsapp{color:var(--whatsapp);}
+  .sticky-cta .sc-book{color:#fff; background:var(--gold-bright); border-radius:var(--r-full); font-weight:700;}
   @media (min-width:1024px){ .sticky-cta{display:none;} }
   .sticky-cta-spacer{height:0;}
-  @media (max-width:1023px){ .sticky-cta-spacer{height:calc(64px + var(--safe-b));} }
+  @media (max-width:1023px){ .sticky-cta-spacer{height:calc(68px + var(--safe-b));} }
 
   /* reveal animation */
   .reveal{opacity:0; transform:translateY(16px); transition:opacity .7s var(--ease), transform .7s var(--ease);}
@@ -436,20 +495,23 @@
           <span class="eyebrow">General Medicine · Dermatology · Orthopaedics</span>
         </div>
         <h1>Consult a specialist without the wait.</h1>
-        <p class="hero-sub">Multispeciality care in Peelamedu, Coimbatore — clear explanations, transparent consultation fees, and same-day appointments for when it can't wait until next week.</p>
+        <p class="hero-sub">
+          <span class="hero-sub-short">Multispeciality care in Coimbatore, with same-day appointments when you need them.</span>
+          <span class="hero-sub-full">Multispeciality care in Peelamedu, Coimbatore — clear explanations, transparent consultation fees, and same-day appointments for when it can't wait until next week.</span>
+        </p>
         <div class="hero-actions">
           <a href="#contact" class="btn btn-primary">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>
             Book an Appointment
           </a>
-          <a href="https://wa.me/919876543210?text=Hi%2C%20I%27d%20like%20to%20book%20a%20consultation%20at%20Aria%20Multispeciality%20Clinic" class="btn btn-whatsapp" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.29-1.39a9.87 9.87 0 0 0 4.7 1.2h.01c5.46 0 9.9-4.45 9.9-9.9C21.96 6.45 17.5 2 12.04 2zm5.8 14.16c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.12.11-1.8-.11-.42-.13-.95-.3-1.63-.6-2.87-1.24-4.74-4.15-4.89-4.34-.14-.2-1.17-1.56-1.17-2.97 0-1.42.74-2.11 1.01-2.4.26-.28.57-.35.76-.35.19 0 .38 0 .55.01.18.01.41-.07.64.49.24.57.81 1.98.88 2.12.07.15.12.32.02.51-.1.2-.15.32-.29.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.6.17.3.76 1.26 1.64 2.04 1.13 1 2.08 1.32 2.38 1.47.3.15.47.13.65-.07.17-.2.75-.87.95-1.17.2-.3.4-.25.66-.15.27.1 1.7.8 1.99.95.29.15.48.22.55.34.07.13.07.72-.17 1.4z"/></svg>
+          <a href="https://wa.me/919876543210?text=Hi%2C%20I%27d%20like%20to%20book%20a%20consultation%20at%20Aria%20Multispeciality%20Clinic" class="btn btn-secondary" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" style="color:var(--whatsapp)"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.29-1.39a9.87 9.87 0 0 0 4.7 1.2h.01c5.46 0 9.9-4.45 9.9-9.9C21.96 6.45 17.5 2 12.04 2zm5.8 14.16c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.12.11-1.8-.11-.42-.13-.95-.3-1.63-.6-2.87-1.24-4.74-4.15-4.89-4.34-.14-.2-1.17-1.56-1.17-2.97 0-1.42.74-2.11 1.01-2.4.26-.28.57-.35.76-.35.19 0 .38 0 .55.01.18.01.41-.07.64.49.24.57.81 1.98.88 2.12.07.15.12.32.02.51-.1.2-.15.32-.29.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.6.17.3.76 1.26 1.64 2.04 1.13 1 2.08 1.32 2.38 1.47.3.15.47.13.65-.07.17-.2.75-.87.95-1.17.2-.3.4-.25.66-.15.27.1 1.7.8 1.99.95.29.15.48.22.55.34.07.13.07.72-.17 1.4z"/></svg>
             WhatsApp
           </a>
         </div>
         <div class="hero-trust">
           <div class="hero-trust-item"><span class="num">4.8★</span><span class="label">Google Rating</span></div>
-          <div class="hero-trust-item"><span class="num">15,000+</span><span class="label">Patients Treated</span></div>
+          <div class="hero-trust-item"><span class="num">15,000+</span><span class="label">Patients&nbsp;Treated</span></div>
           <div class="hero-trust-item"><span class="num">Same-day</span><span class="label">Consultations</span></div>
         </div>
       </div>
@@ -497,11 +559,21 @@
   </section>
 
   <div class="strip">
-    <div class="container strip-row">
-      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Cashless insurance accepted</span>
-      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Open all 7 days</span>
-      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> New patients welcome</span>
-      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4.5 8-11.8V5l-8-3-8 3v5.2C4 17.5 12 22 12 22z"/></svg> Transparent consultation fees</span>
+    <div class="marquee">
+      <div class="marquee-track">
+        <div class="strip-row" aria-hidden="false">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Cashless insurance accepted</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Open all 7 days</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> New patients welcome</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4.5 8-11.8V5l-8-3-8 3v5.2C4 17.5 12 22 12 22z"/></svg> Transparent consultation fees</span>
+        </div>
+        <div class="strip-row" aria-hidden="true">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Cashless insurance accepted</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Open all 7 days</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> New patients welcome</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4.5 8-11.8V5l-8-3-8 3v5.2C4 17.5 12 22 12 22z"/></svg> Transparent consultation fees</span>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -904,4 +976,3 @@
 </script>
 </body>
 </html>
-
