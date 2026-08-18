@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Willowbrook Dental Studio — General, Cosmetic &amp; Family Dentistry</title>
+<meta name="description" content="Willowbrook Dental Studio offers gentle, modern dental care for the whole family — general, cosmetic, pediatric, and same-day emergency dentistry.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%2314241F'/%3E%3Cpath d='M6.7 4.4c0-1 1.3-1.6 3-1.2 1 .2 1.7.6 2.3.6.6 0 1.3-.4 2.3-.6 1.7-.4 3 .2 3 1.2 0 1.4-.5 2.7-.5 5 0 2.3.7 3.8.7 6.5 0 2.2-.7 3.6-1.8 3.6-1.1 0-1.5-1.8-1.7-3.6-.2-1.4-.7-2.3-1.8-2.3-1.1 0-1.6.9-1.8 2.3-.2 1.8-.6 3.6-1.7 3.6-1.1 0-1.8-1.4-1.8-3.6 0-2.7.7-4.2.7-6.5 0-2.3-.5-3.6-.5-5z' fill='%23D4A24E'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  /* ============ TOKENS ============ */
+  :root{
+    --ink:#14241F;
+    --ink-soft:#213329;
+    --ink-softer:#2C4136;
+    --porcelain:#F3F2EA;
+    --paper:#FFFFFF;
+    --gold:#B3843A;
+    --gold-bright:#D4A24E;
+    --gold-soft:#EFE3C7;
+    --slate:#57685F;
+    --mist:#C6D1C8;
+    --line:#E1DFD2;
+    --line-dark:#33473D;
+    --r-sm:8px; --r-md:14px; --r-lg:24px; --r-full:999px;
+    --shadow-sm:0 2px 10px rgba(20,36,31,.07);
+    --shadow-md:0 12px 32px rgba(20,36,31,.10);
+    --shadow-lg:0 24px 60px rgba(20,36,31,.16);
+    --container:1180px;
+    --ease:cubic-bezier(.4,0,.2,1);
+  }
+  *,*::before,*::after{box-sizing:border-box;}
+  html{scroll-behavior:smooth; scroll-padding-top:92px;}
+  body{
+    margin:0;
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    background:var(--porcelain);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.55;
+  }
+  img,svg{display:block; max-width:100%;}
+  a{color:inherit; text-decoration:none;}
+  ul{list-style:none; margin:0; padding:0;}
+  h1,h2,h3,h4{margin:0; font-family:'Fraunces',serif; font-weight:600; letter-spacing:-.01em;}
+  p{margin:0;}
+  button{font:inherit; cursor:pointer;}
+  input,textarea{font:inherit;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; scroll-behavior:auto !important;}
+  }
+
+  :focus-visible{outline:2.5px solid var(--gold-bright); outline-offset:3px; border-radius:4px;}
+
+  .skip-link{
+    position:absolute; left:1rem; top:-60px; background:var(--gold); color:var(--ink); padding:.7rem 1.2rem;
+    border-radius:var(--r-sm); z-index:200; font-weight:600; transition:top .2s var(--ease);
+  }
+  .skip-link:focus{top:1rem;}
+
+  .container{max-width:var(--container); margin:0 auto; padding:0 1.5rem;}
+  @media (min-width:640px){ .container{padding:0 2.5rem;} }
+
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:.72rem; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--gold); display:inline-flex; align-items:center; gap:.5rem;
+  }
+  .eyebrow::before{content:""; width:18px; height:1.5px; background:var(--gold); display:inline-block;}
+  .on-dark .eyebrow{color:var(--gold-bright);}
+
+  .section{padding:5.5rem 0;}
+  @media (max-width:720px){ .section{padding:4rem 0;} }
+  .section-head{max-width:640px; margin-bottom:3rem;}
+  .section-head h2{font-size:clamp(1.9rem,3.2vw,2.6rem); line-height:1.15; margin-top:.85rem;}
+  .section-head p{color:var(--slate); font-size:1.05rem; margin-top:1rem;}
+  .on-dark .section-head p{color:var(--mist);}
+
+  /* ============ BUTTONS ============ */
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:.55rem;
+    padding:.9rem 1.6rem; border-radius:var(--r-full); font-weight:600; font-size:.95rem;
+    border:1.5px solid transparent; transition:transform .18s var(--ease), box-shadow .18s var(--ease), background .18s var(--ease), border-color .18s var(--ease), color .18s var(--ease);
+    white-space:nowrap;
+  }
+  .btn svg{width:17px; height:17px;}
+  .btn-primary{background:var(--gold); color:var(--ink);}
+  .btn-primary:hover{background:var(--gold-bright); transform:translateY(-2px); box-shadow:var(--shadow-md);}
+  .btn-ghost{border-color:var(--line-dark); color:var(--porcelain);}
+  .btn-ghost:hover{border-color:var(--gold-bright); color:var(--gold-bright); transform:translateY(-2px);}
+  .btn-outline{border-color:var(--ink); color:var(--ink);}
+  .btn-outline:hover{background:var(--ink); color:var(--porcelain); transform:translateY(-2px);}
+  .btn-block{width:100%;}
+
+  /* ============ NAV ============ */
+  header{
+    position:sticky; top:0; z-index:100; background:transparent;
+    transition:background .3s var(--ease), box-shadow .3s var(--ease), border-color .3s var(--ease);
+    border-bottom:1px solid transparent;
+  }
+  header.scrolled{background:rgba(20,36,31,.92); backdrop-filter:blur(10px); border-color:var(--line-dark); box-shadow:0 4px 24px rgba(0,0,0,.15);}
+  .nav{display:flex; align-items:center; justify-content:space-between; padding:1.2rem 0;}
+  .brand{display:flex; align-items:center; gap:.65rem; font-family:'Fraunces',serif; font-weight:600; font-size:1.18rem; color:var(--porcelain);}
+  .brand .mark{width:34px; height:34px; border-radius:9px; background:var(--ink-soft); display:flex; align-items:center; justify-content:center; border:1px solid var(--line-dark);}
+  .brand .mark svg{width:18px; height:18px;}
+  .nav-links{display:flex; align-items:center; gap:2.1rem;}
+  .nav-links a{color:var(--mist); font-size:.94rem; font-weight:500; position:relative; padding:.2rem 0;}
+  .nav-links a::after{content:""; position:absolute; left:0; bottom:-3px; width:0; height:1.5px; background:var(--gold-bright); transition:width .2s var(--ease);}
+  .nav-links a:hover{color:var(--porcelain);}
+  .nav-links a:hover::after{width:100%;}
+  .nav-right{display:flex; align-items:center; gap:1.4rem;}
+  .nav-phone{display:flex; align-items:center; gap:.45rem; color:var(--mist); font-size:.9rem; font-weight:500;}
+  .nav-phone svg{width:16px; height:16px; color:var(--gold-bright);}
+  .nav-toggle{display:none; background:none; border:none; color:var(--porcelain); padding:.3rem;}
+  .nav-toggle svg{width:26px; height:26px;}
+
+  .mobile-menu{
+    display:none; position:fixed; inset:0; background:var(--ink); z-index:150;
+    flex-direction:column; padding:1.4rem 1.5rem 2rem;
+  }
+  .mobile-menu.open{display:flex;}
+  .mobile-menu-top{display:flex; align-items:center; justify-content:space-between; margin-bottom:2.5rem;}
+  .mobile-menu a{color:var(--porcelain); font-family:'Fraunces',serif; font-size:1.6rem; padding:.6rem 0; border-bottom:1px solid var(--line-dark);}
+  .mobile-menu .btn{margin-top:1.6rem;}
+
+  @media (max-width:880px){
+    .nav-links{display:none;}
+    .nav-phone{display:none;}
+    .nav-toggle{display:block;}
+  }
+
+  /* ============ HERO ============ */
+  .hero{background:var(--ink); color:var(--porcelain); position:relative; overflow:hidden; padding-top:2.5rem;}
+  .hero::before{
+    content:""; position:absolute; inset:0;
+    background:
+      radial-gradient(560px 420px at 88% 8%, rgba(212,162,78,.14), transparent 60%),
+      radial-gradient(420px 320px at -5% 100%, rgba(212,162,78,.08), transparent 60%);
+    pointer-events:none;
+  }
+  .hero-grid{
+    display:grid; grid-template-columns:1.05fr .95fr; gap:3.5rem; align-items:center;
+    padding:3.5rem 0 5rem; position:relative;
+  }
+  .hero-eyebrow-row{display:flex; align-items:center; gap:.9rem; margin-bottom:1.6rem; flex-wrap:wrap;}
+  .rating-pill{display:inline-flex; align-items:center; gap:.35rem; background:var(--ink-soft); border:1px solid var(--line-dark); padding:.35rem .8rem; border-radius:var(--r-full); font-size:.8rem; font-weight:600;}
+  .rating-pill svg{width:13px; height:13px; color:var(--gold-bright); fill:var(--gold-bright);}
+  .hero h1{font-size:clamp(2.4rem,4.6vw,3.6rem); line-height:1.08; letter-spacing:-.015em; max-width:12ch;}
+  .hero h1 em{font-style:italic; color:var(--gold-bright);}
+  .hero-sub{margin-top:1.5rem; font-size:1.12rem; color:var(--mist); max-width:44ch; line-height:1.6;}
+  .hero-actions{display:flex; gap:1rem; margin-top:2.3rem; flex-wrap:wrap;}
+  .hero-trust{display:flex; gap:2.2rem; margin-top:3rem; flex-wrap:wrap;}
+  .hero-trust-item{display:flex; flex-direction:column; gap:.15rem;}
+  .hero-trust-item .num{font-family:'Fraunces',serif; font-size:1.5rem; font-weight:600; color:var(--porcelain);}
+  .hero-trust-item .label{font-family:'IBM Plex Mono',monospace; font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:var(--mist);}
+
+  /* hero illustration */
+  .hero-art{position:relative; display:flex; align-items:center; justify-content:center;}
+  .hero-art-panel{
+    background:var(--ink-soft); border:1px solid var(--line-dark); border-radius:var(--r-lg);
+    padding:1rem; width:100%; aspect-ratio:1/0.92; position:relative; box-shadow:var(--shadow-lg);
+  }
+  .hero-art svg{width:100%; height:100%;}
+  .callout-label{font-family:'IBM Plex Mono',monospace; font-size:11.5px; letter-spacing:.03em;}
+  .callout-dot{fill:var(--gold-bright);}
+  .callout-line{stroke:var(--line-dark); stroke-width:1.2;}
+  .tooth-line{stroke:var(--mist); stroke-width:1.6; fill:none; stroke-linecap:round; stroke-linejoin:round;}
+  .tooth-line.gold{stroke:var(--gold-bright);}
+  .arch-line{stroke:var(--line-dark); stroke-width:1.4; fill:none;}
+
+  @media (max-width:920px){
+    .hero-grid{grid-template-columns:1fr; padding-bottom:3.5rem;}
+    .hero-art{order:-1; max-width:380px; margin:0 auto;}
+    .hero h1{max-width:none;}
+  }
+
+  /* ============ WHY / MARQUEE STRIP ============ */
+  .strip{background:var(--porcelain); border-bottom:1px solid var(--line); padding:1.1rem 0;}
+  .strip-row{display:flex; align-items:center; justify-content:center; gap:2.6rem; flex-wrap:wrap; font-family:'IBM Plex Mono',monospace; font-size:.74rem; letter-spacing:.08em; text-transform:uppercase; color:var(--slate);}
+  .strip-row span{display:flex; align-items:center; gap:.5rem;}
+  .strip-row svg{width:14px; height:14px; color:var(--gold);}
+
+  /* ============ SERVICES ============ */
+  .services-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1.4rem;}
+  @media (max-width:920px){ .services-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:620px){ .services-grid{grid-template-columns:1fr;} }
+  .service-card{
+    background:var(--paper); border:1px solid var(--line); border-radius:var(--r-md); padding:1.9rem;
+    transition:transform .22s var(--ease), box-shadow .22s var(--ease), border-color .22s var(--ease);
+  }
+  .service-card:hover{transform:translateY(-4px); box-shadow:var(--shadow-md); border-color:var(--gold-soft);}
+  .service-icon{width:46px; height:46px; border-radius:var(--r-sm); background:var(--gold-soft); display:flex; align-items:center; justify-content:center; margin-bottom:1.2rem;}
+  .service-icon svg{width:23px; height:23px; color:var(--gold);}
+  .service-card h3{font-size:1.15rem; margin-bottom:.55rem;}
+  .service-card p{color:var(--slate); font-size:.94rem;}
+
+  /* ============ ABOUT ============ */
+  .about{background:var(--paper); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .about-grid{display:grid; grid-template-columns:.85fr 1.15fr; gap:4rem; align-items:start;}
+  @media (max-width:880px){ .about-grid{grid-template-columns:1fr; gap:2.5rem;} }
+  .about-quote{font-family:'Fraunces',serif; font-size:1.5rem; line-height:1.35; font-weight:500; color:var(--ink);}
+  .about-quote span{color:var(--gold);}
+  .about-attrib{margin-top:1.2rem; font-family:'IBM Plex Mono',monospace; font-size:.75rem; letter-spacing:.06em; text-transform:uppercase; color:var(--slate);}
+  .check-list{display:flex; flex-direction:column; gap:1.4rem;}
+  .check-item{display:flex; gap:1rem; align-items:flex-start;}
+  .check-item .ico{flex:none; width:30px; height:30px; border-radius:50%; background:var(--gold-soft); display:flex; align-items:center; justify-content:center; margin-top:.1rem;}
+  .check-item .ico svg{width:15px; height:15px; color:var(--gold);}
+  .check-item h4{font-size:1.02rem; font-family:'Inter',sans-serif; font-weight:700; margin-bottom:.3rem;}
+  .check-item p{color:var(--slate); font-size:.93rem;}
+
+  /* ============ DOCTORS ============ */
+  .doctors-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:1.4rem;}
+  @media (max-width:980px){ .doctors-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:560px){ .doctors-grid{grid-template-columns:1fr;} }
+  .doctor-card{background:var(--paper); border:1px solid var(--line); border-radius:var(--r-md); padding:1.7rem; text-align:left;}
+  .avatar{
+    width:64px; height:64px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces',serif; font-weight:600; font-size:1.3rem; color:var(--paper); margin-bottom:1.1rem;
+  }
+  .avatar.g1{background:linear-gradient(135deg,#1F3A30,#3C5A4B);}
+  .avatar.g2{background:linear-gradient(135deg,#B3843A,#D4A24E);}
+  .avatar.g3{background:linear-gradient(135deg,#4A5A52,#7C8F84);}
+  .avatar.g4{background:linear-gradient(135deg,#2C4136,#B3843A);}
+  .doctor-card h3{font-size:1.1rem; margin-bottom:.15rem;}
+  .doctor-role{font-family:'IBM Plex Mono',monospace; font-size:.7rem; letter-spacing:.05em; text-transform:uppercase; color:var(--gold); display:block; margin-bottom:.9rem;}
+  .doctor-card p{color:var(--slate); font-size:.9rem;}
+
+  /* ============ TESTIMONIALS ============ */
+  .testimonials{background:var(--ink); color:var(--porcelain);}
+  .testi-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1.4rem;}
+  @media (max-width:880px){ .testi-grid{grid-template-columns:1fr;} }
+  .testi-card{background:var(--ink-soft); border:1px solid var(--line-dark); border-radius:var(--r-md); padding:1.9rem;}
+  .testi-stars{display:flex; gap:.2rem; margin-bottom:1rem;}
+  .testi-stars svg{width:15px; height:15px; color:var(--gold-bright); fill:var(--gold-bright);}
+  .testi-quote{font-size:1rem; line-height:1.55; color:var(--porcelain);}
+  .testi-foot{display:flex; align-items:center; gap:.8rem; margin-top:1.4rem;}
+  .testi-foot .avatar{width:38px; height:38px; font-size:.85rem; margin-bottom:0;}
+  .testi-name{font-weight:600; font-size:.9rem;}
+  .testi-sub{font-size:.78rem; color:var(--mist);}
+
+  /* ============ CONTACT / CTA ============ */
+  .contact{background:var(--porcelain);}
+  .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:3.5rem;}
+  @media (max-width:880px){ .contact-grid{grid-template-columns:1fr; gap:2.5rem;} }
+  .info-row{display:flex; gap:1rem; padding:1.15rem 0; border-bottom:1px solid var(--line);}
+  .info-row:first-of-type{padding-top:0;}
+  .info-row .ico{flex:none; width:38px; height:38px; border-radius:var(--r-sm); background:var(--paper); border:1px solid var(--line); display:flex; align-items:center; justify-content:center;}
+  .info-row .ico svg{width:17px; height:17px; color:var(--gold);}
+  .info-row h4{font-size:.95rem; margin-bottom:.25rem;}
+  .info-row p{color:var(--slate); font-size:.9rem;}
+
+  .form-card{background:var(--paper); border:1px solid var(--line); border-radius:var(--r-lg); padding:2.2rem; box-shadow:var(--shadow-sm);}
+  .form-row{display:grid; grid-template-columns:1fr 1fr; gap:1rem;}
+  @media (max-width:480px){ .form-row{grid-template-columns:1fr;} }
+  .field{margin-bottom:1.1rem;}
+  .field label{display:block; font-size:.78rem; font-weight:600; margin-bottom:.4rem; color:var(--ink);}
+  .field input,.field select,.field textarea{
+    width:100%; padding:.75rem .9rem; border:1.5px solid var(--line); border-radius:var(--r-sm);
+    background:var(--porcelain); color:var(--ink); transition:border-color .18s var(--ease);
+  }
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold); outline:none;}
+  .field textarea{resize:vertical; min-height:90px;}
+  .form-note{font-size:.78rem; color:var(--slate); margin-top:.9rem; text-align:center;}
+  .form-success{
+    display:none; align-items:center; gap:.7rem; background:var(--gold-soft); border:1px solid var(--gold);
+    color:var(--ink); padding:.9rem 1.1rem; border-radius:var(--r-sm); font-size:.88rem; font-weight:600; margin-bottom:1.1rem;
+  }
+  .form-success.show{display:flex;}
+  .form-success svg{width:18px; height:18px; flex:none; color:var(--gold);}
+
+  /* ============ FOOTER ============ */
+  footer{background:var(--ink); color:var(--mist); padding:4rem 0 2rem;}
+  .footer-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1.2fr; gap:2.5rem; padding-bottom:3rem; border-bottom:1px solid var(--line-dark);}
+  @media (max-width:820px){ .footer-grid{grid-template-columns:1fr 1fr; row-gap:2.2rem;} }
+  @media (max-width:520px){ .footer-grid{grid-template-columns:1fr;} }
+  .footer-brand .brand{color:var(--porcelain); margin-bottom:1rem;}
+  .footer-grid p{font-size:.9rem; line-height:1.6;}
+  .footer-col h5{font-family:'IBM Plex Mono',monospace; font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--porcelain); margin-bottom:1.1rem;}
+  .footer-col ul{display:flex; flex-direction:column; gap:.7rem;}
+  .footer-col a{font-size:.9rem; transition:color .15s var(--ease);}
+  .footer-col a:hover{color:var(--gold-bright);}
+  .footer-bottom{display:flex; justify-content:space-between; align-items:center; padding-top:1.8rem; font-size:.8rem; flex-wrap:wrap; gap:.8rem;}
+  .footer-bottom .disclaimer{color:#6E7D74;}
+
+  /* reveal animation */
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity .7s var(--ease), transform .7s var(--ease);}
+  .reveal.in{opacity:1; transform:translateY(0);}
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<header id="siteHeader">
+  <div class="container nav">
+    <a href="#home" class="brand">
+      <span class="mark">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M6.7 4.4c0-1 1.3-1.6 3-1.2 1 .2 1.7.6 2.3.6.6 0 1.3-.4 2.3-.6 1.7-.4 3 .2 3 1.2 0 1.4-.5 2.7-.5 5 0 2.3.7 3.8.7 6.5 0 2.2-.7 3.6-1.8 3.6-1.1 0-1.5-1.8-1.7-3.6-.2-1.4-.7-2.3-1.8-2.3-1.1 0-1.6.9-1.8 2.3-.2 1.8-.6 3.6-1.7 3.6-1.1 0-1.8-1.4-1.8-3.6 0-2.7.7-4.2.7-6.5 0-2.3-.5-3.6-.5-5z" fill="#D4A24E"/></svg>
+      </span>
+      Willowbrook Dental
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#doctors">Our Team</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <span class="nav-phone">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        (555) 128-4200
+      </span>
+      <a href="#contact" class="btn btn-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>
+        Book a Visit
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-menu-top">
+    <span class="brand" style="color:var(--porcelain)">Willowbrook Dental</span>
+    <button class="nav-toggle" id="navClose" aria-label="Close menu" style="display:block;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <a href="#services">Services</a>
+  <a href="#about">About</a>
+  <a href="#doctors">Our Team</a>
+  <a href="#reviews">Reviews</a>
+  <a href="#contact">Contact</a>
+  <a href="#contact" class="btn btn-primary btn-block">Book a Visit</a>
+</div>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-eyebrow-row">
+          <span class="eyebrow">General · Cosmetic · Family Dentistry</span>
+        </div>
+        <h1>Dental care, minus the dread.</h1>
+        <p class="hero-sub">Gentle technique, plain-English explanations, and same-day appointments — from a team that still remembers what it's like to hate the sound of the drill.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>
+            Book a Visit
+          </a>
+          <a href="tel:+15551284200" class="btn btn-ghost">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            (555) 128-4200
+          </a>
+        </div>
+        <div class="hero-trust">
+          <div class="hero-trust-item"><span class="num">4.9★</span><span class="label">Average Rating</span></div>
+          <div class="hero-trust-item"><span class="num">2,400+</span><span class="label">Patients Cared For</span></div>
+          <div class="hero-trust-item"><span class="num">Same-day</span><span class="label">Emergency Visits</span></div>
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <div class="hero-art-panel">
+          <svg viewBox="0 0 520 460" fill="none" aria-hidden="true">
+            <!-- arch guide -->
+            <path class="arch-line" d="M70 150 C 70 300, 450 300, 450 150" stroke-dasharray="2 6"/>
+            <!-- teeth along arch (simple stylised crowns) -->
+            <g class="tooth-line">
+              <path d="M78 150 q0 -20 16 -20 q16 0 16 20 l-2 46 q-2 14 -14 14 q-12 0 -14 -14 Z"/>
+              <path d="M118 158 q0 -20 15 -20 q15 0 15 20 l-2 50 q-2 15 -13 15 q-11 0 -13 -15 Z"/>
+              <path d="M157 165 q0 -21 15 -21 q15 0 15 21 l-2 54 q-2 15 -13 15 q-11 0 -13 -15 Z"/>
+              <path class="gold" d="M196 170 q0 -21 16 -21 q16 0 16 21 l-2 58 q-2 16 -14 16 q-12 0 -14 -16 Z"/>
+              <path class="gold" d="M237 172 q0 -21 16 -21 q16 0 16 21 l0 58 q0 16 -16 16 q-16 0 -16 -16 Z"/>
+              <path d="M278 170 q0 -21 16 -21 q16 0 16 21 l-2 58 q-2 16 -14 16 q-12 0 -14 -16 Z"/>
+              <path d="M318 165 q0 -21 15 -21 q15 0 15 21 l-2 54 q-2 15 -13 15 q-11 0 -13 -15 Z"/>
+              <path d="M357 158 q0 -20 15 -20 q15 0 15 20 l-2 50 q-2 15 -13 15 q-11 0 -13 -15 Z"/>
+              <path d="M396 150 q0 -20 16 -20 q16 0 16 20 l-2 46 q-2 14 -14 14 q-12 0 -14 -14 Z"/>
+            </g>
+            <!-- lower lip line for context -->
+            <path class="arch-line" d="M60 260 C 150 320, 370 320, 460 260" stroke-dasharray="1 0" opacity=".35"/>
+
+            <!-- callouts -->
+            <line class="callout-line" x1="204" y1="150" x2="150" y2="60"/>
+            <circle class="callout-dot" cx="204" cy="150" r="3"/>
+            <text x="60" y="46" class="callout-label" fill="#C6D1C8">SAME-DAY VISITS</text>
+
+            <line class="callout-line" x1="253" y1="172" x2="330" y2="52"/>
+            <circle class="callout-dot" cx="253" cy="172" r="3"/>
+            <text x="255" y="40" class="callout-label" fill="#C6D1C8">DIGITAL X-RAYS</text>
+
+            <line class="callout-line" x1="380" y1="180" x2="452" y2="230"/>
+            <circle class="callout-dot" cx="380" cy="180" r="3"/>
+            <text x="410" y="248" class="callout-label" fill="#C6D1C8">4.9★ RATED</text>
+
+            <line class="callout-line" x1="90" y1="185" x2="46" y2="240"/>
+            <circle class="callout-dot" cx="90" cy="185" r="3"/>
+            <text x="16" y="262" class="callout-label" fill="#C6D1C8">GENTLE TECHNIQUE</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip">
+    <div class="container strip-row">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Most PPO insurance accepted</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Open 6 days a week</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> New patients welcome</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4.5 8-11.8V5l-8-3-8 3v5.2C4 17.5 12 22 12 22z"/></svg> Financing plans available</span>
+    </div>
+  </div>
+
+  <!-- ============ SERVICES ============ -->
+  <section class="section" id="services">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">What We Treat</span>
+        <h2>Six ways we keep you out of trouble.</h2>
+        <p>From a routine cleaning to a same-day repair, every visit is mapped out and priced before we start any work.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card reveal">
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 2.3A.5.5 0 0 1 5.2 2h13.6a.5.5 0 0 1 .4.3l1.8 4.8a.5.5 0 0 1-.1.5l-8.4 9.7a.5.5 0 0 1-.8 0L2.9 7.6a.5.5 0 0 1-.1-.5z"/><path d="M9 2v20M15 2v20"/></svg></div>
+          <h3>General &amp; Preventive</h3>
+          <p>Cleanings, exams, and digital X-rays that catch problems while they're still small and inexpensive to fix.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.6 4.9L18 9.5l-4.4 1.6L12 16l-1.6-4.9L6 9.5l4.4-1.6z"/><path d="M19 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg></div>
+          <h3>Cosmetic Dentistry</h3>
+          <p>Whitening, bonding, and veneers designed to look like your teeth — just the version you lost track of.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18M6 10v4a6 6 0 0 0 12 0v-4"/><path d="M9 21h6"/></svg></div>
+          <h3>Orthodontics</h3>
+          <p>Traditional braces or clear aligners, mapped with a free digital scan before you commit to anything.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h3>Dental Implants</h3>
+          <p>A permanent fix for missing teeth, planned with 3D imaging so there are no surprises mid-procedure.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg></div>
+          <h3>Pediatric Dentistry</h3>
+          <p>Smaller tools, slower pacing, and a lot of patience — from their first tooth through the last one they lose.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 7 12 12 15.5 14.5"/></svg></div>
+          <h3>Emergency Care</h3>
+          <p>Cracked tooth, lost filling, sudden pain — call before 2pm and we'll usually get you in the same day.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="section about" id="about">
+    <div class="container about-grid">
+      <div class="reveal">
+        <span class="eyebrow">Why Willowbrook</span>
+        <p class="about-quote" style="margin-top:1rem;">We built the practice we'd want to visit ourselves — <span>the one you don't reschedule out of dread.</span></p>
+        <p class="about-attrib">— The Willowbrook Team</p>
+      </div>
+      <div class="check-list reveal">
+        <div class="check-item">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 7 12 12 15.5 14.5"/></svg></span>
+          <div>
+            <h4>Same-day emergency visits</h4>
+            <p>Call before 2pm with a cracked tooth or sudden pain and we'll usually see you today.</p>
+          </div>
+        </div>
+        <div class="check-item">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg></span>
+          <div>
+            <h4>Low-radiation digital X-rays</h4>
+            <p>About 80% less radiation than old film X-rays, with images you can see on-screen the same visit.</p>
+          </div>
+        </div>
+        <div class="check-item">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span>
+          <div>
+            <h4>Upfront, honest pricing</h4>
+            <p>You'll know the cost before any work begins — no surprise line items on the way out.</p>
+          </div>
+        </div>
+        <div class="check-item">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4.5 8-11.8V5l-8-3-8 3v5.2C4 17.5 12 22 12 22z"/></svg></span>
+          <div>
+            <h4>Sedation options, if you'd like one</h4>
+            <p>For patients who'd rather not be fully present for this — nitrous and oral sedation available.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DOCTORS ============ -->
+  <section class="section" id="doctors">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Your Care Team</span>
+        <h2>Four dentists, one shared philosophy.</h2>
+        <p>Explain everything, rush nothing, and treat every patient like the anxious teenager most of us once were in this chair.</p>
+      </div>
+      <div class="doctors-grid">
+        <div class="doctor-card reveal">
+          <div class="avatar g1">AB</div>
+          <h3>Dr. Ava Bennett</h3>
+          <span class="doctor-role">DDS · General &amp; Family</span>
+          <p>Believes the best appointment is the one you forget to be nervous about. 14 years in general practice.</p>
+        </div>
+        <div class="doctor-card reveal">
+          <div class="avatar g2">MC</div>
+          <h3>Dr. Marcus Chen</h3>
+          <span class="doctor-role">DMD · Cosmetic &amp; Restorative</span>
+          <p>Specializes in veneers and whitening that still look like teeth, not piano keys.</p>
+        </div>
+        <div class="doctor-card reveal">
+          <div class="avatar g3">PR</div>
+          <h3>Dr. Priya Raman</h3>
+          <span class="doctor-role">DDS · Pediatric</span>
+          <p>Has a trick for every kid who insists they won't open their mouth. Parent of two, herself.</p>
+        </div>
+        <div class="doctor-card reveal">
+          <div class="avatar g4">DO</div>
+          <h3>Dr. Daniel Okafor</h3>
+          <span class="doctor-role">DMD · Oral Surgery &amp; Implants</span>
+          <p>Handles the procedures everyone Googles at 2am, so you don't have to sit with the worry alone.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TESTIMONIALS ============ -->
+  <section class="section testimonials" id="reviews">
+    <div class="container">
+      <div class="section-head on-dark reveal">
+        <span class="eyebrow">Patient Reviews</span>
+        <h2>Sample reviews from a sample practice.</h2>
+        <p>These testimonials are illustrative examples written for this demo — not real patient reviews.</p>
+      </div>
+      <div class="testi-grid">
+        <div class="testi-card reveal">
+          <div class="testi-stars">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.4.6-5.6 4.9 1.7 7.3L12 17.8 5.5 21.7l1.7-7.3L1.6 9.5l7.4-.6z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.4.6-5.6 4.9 1.7 7.3L12 17.8 5.5 21.7l1.7-7.3L1.6 9.5l7.4-.6z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.4.6-5.6 4.9 1.7 7.3L12 17.8 5.5 21.7l1.7-7.3L1.6 9.5l7.4-.6z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.4.6-5.6 4.9 1.7 7.3L12 17.8 5.5 21.7l1.7-7.3L1.6 9.5l7.4-.6z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.4.6-5.6 4.9 1.7 7.3L12 17.8 5.5 21.7l1.7-7.3L1.6 9.5l7.4-.6z"/></svg>
+          </div>
+          <p class="testi-quote">"I used to reschedule every cleaning at least once out of dread. Haven't cancelled once since switching here."</p>
+          <div class="testi-foot">
+            <div class="avatar g1" style="font-size:.8rem;">JR</div>
+            <div>
+              <div class="testi-name">Jennifer R.</div>
+              <div class="testi-sub">Patient since 2022</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card reveal">
+          <div class="testi-stars">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.4.6-5.6 4.9 1.7 7.3L12 17.8 5.5 21.7l1.7-7.3L1.6 9.5l7.4-.6z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.4.6-5.6 4.9 1.7 7.3L12 17.8 5.5 21.7l1.7-7.3L1.6 9.5l7.4-.6z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.4.6-5.6 4.9 1.7 7.3L12 17.8 5.5 21.7l1.7-7.3L1.6 9.5l7.4-.6z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.4.6-5.6 4.9 1.7 7.3L12 17.8 5.5 21.7l1.7-7.3L1.6 9.5l7.4-.6z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.4.6-5.6 4.9 1.7 7.3L12 17.8 5.5 21.7l1.7-7.3L1.6 9.5l7.4-.6z"/></svg>
+          </div>
+          <p class="testi-quote">"My son used to cry in the parking lot before every appointment. Now he asks when his next one is."</p>
+          <div class="testi-foot">
+            <div class="avatar g2" style="font-size:.8rem;">MT</div>
+            <div>
+              <div class="testi-name">Marcus T.</div>
+              <div class="testi-sub">Patient since 2021</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card reveal">
+          <div class="testi-stars">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.4.6-5.6 4.9 1.7 7.3L12 17.8 5.5 21.7l1.7-7.3L1.6 9.5l7.4-.6z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.4.6-5.6 4.9 1.7 7.3L12 17.8 5.5 21.7l1.7-7.3L1.6 9.5l7.4-.6z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.4.6-5.6 4.9 1.7 7.3L12 17.8 5.5 21.7l1.7-7.3L1.6 9.5l7.4-.6z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.4.6-5.6 4.9 1.7 7.3L12 17.8 5.5 21.7l1.7-7.3L1.6 9.5l7.4-.6z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.4.6-5.6 4.9 1.7 7.3L12 17.8 5.5 21.7l1.7-7.3L1.6 9.5l7.4-.6z"/></svg>
+          </div>
+          <p class="testi-quote">"First dentist who's ever actually shown me my X-ray and explained what I was looking at."</p>
+          <div class="testi-foot">
+            <div class="avatar g3" style="font-size:.8rem;">SL</div>
+            <div>
+              <div class="testi-name">Sophia L.</div>
+              <div class="testi-sub">Patient since 2023</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="section contact" id="contact">
+    <div class="container contact-grid">
+      <div class="reveal">
+        <span class="eyebrow">Get In Touch</span>
+        <h2 style="font-size:clamp(1.9rem,3.2vw,2.6rem); margin-top:.85rem;">Let's find you a time.</h2>
+        <p style="color:var(--slate); margin-top:1rem;">Send a request below or call the office directly — either way, someone will confirm your appointment within one business day.</p>
+
+        <div style="margin-top:2.2rem;">
+          <div class="info-row">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <div>
+              <h4>Visit us</h4>
+              <p>1284 Willowbrook Lane, Suite 200, Fairview, TX 75000</p>
+            </div>
+          </div>
+          <div class="info-row">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+            <div>
+              <h4>Call or text</h4>
+              <p>(555) 128-4200</p>
+            </div>
+          </div>
+          <div class="info-row">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z" opacity="0"/><path d="M22 6l-10 7L2 6"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg></span>
+            <div>
+              <h4>Email</h4>
+              <p>hello@willowbrookdental.example</p>
+            </div>
+          </div>
+          <div class="info-row">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+            <div>
+              <h4>Hours</h4>
+              <p>Mon–Fri 8am–6pm · Sat 9am–2pm · Sun closed</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <form class="form-card" id="apptForm">
+          <div class="form-success" id="formSuccess">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            Thanks — this is a demo form, but a real one would confirm your request now.
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="fname">First name</label>
+              <input type="text" id="fname" name="fname" required>
+            </div>
+            <div class="field">
+              <label for="lname">Last name</label>
+              <input type="text" id="lname" name="lname" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="phone">Phone</label>
+              <input type="tel" id="phone" name="phone" required>
+            </div>
+            <div class="field">
+              <label for="reason">Reason for visit</label>
+              <select id="reason" name="reason">
+                <option>New patient exam</option>
+                <option>Cleaning &amp; checkup</option>
+                <option>Cosmetic consult</option>
+                <option>Emergency / pain</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="notes">Anything we should know?</label>
+            <textarea id="notes" name="notes" placeholder="Preferred days, dental anxiety, insurance questions — whatever's useful."></textarea>
+          </div>
+          <button type="submit" class="btn btn-outline btn-block">Request Appointment</button>
+          <p class="form-note">This is a static demo — no data is sent or stored.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="brand">
+          <span class="mark">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M6.7 4.4c0-1 1.3-1.6 3-1.2 1 .2 1.7.6 2.3.6.6 0 1.3-.4 2.3-.6 1.7-.4 3 .2 3 1.2 0 1.4-.5 2.7-.5 5 0 2.3.7 3.8.7 6.5 0 2.2-.7 3.6-1.8 3.6-1.1 0-1.5-1.8-1.7-3.6-.2-1.4-.7-2.3-1.8-2.3-1.1 0-1.6.9-1.8 2.3-.2 1.8-.6 3.6-1.7 3.6-1.1 0-1.8-1.4-1.8-3.6 0-2.7.7-4.2.7-6.5 0-2.3-.5-3.6-.5-5z" fill="#D4A24E"/></svg>
+          </span>
+          Willowbrook Dental
+        </span>
+        <p>Modern general, cosmetic, and family dentistry — built around patients who'd rather be anywhere else, and leave glad they came.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Explore</h5>
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#doctors">Our Team</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="#services">General &amp; Preventive</a></li>
+          <li><a href="#services">Cosmetic Dentistry</a></li>
+          <li><a href="#services">Orthodontics</a></li>
+          <li><a href="#services">Emergency Care</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <ul>
+          <li>1284 Willowbrook Lane, Suite 200</li>
+          <li>Fairview, TX 75000</li>
+          <li>(555) 128-4200</li>
+          <li>hello@willowbrookdental.example</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Willowbrook Dental Studio.</span>
+      <span class="disclaimer">Fictional sample website built for demonstration purposes only.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // sticky header background on scroll
+  const header = document.getElementById('siteHeader');
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 12);
+  document.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // mobile menu
+  const navToggle = document.getElementById('navToggle');
+  const navClose = document.getElementById('navClose');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const openMenu = () => { mobileMenu.classList.add('open'); navToggle.setAttribute('aria-expanded','true'); };
+  const closeMenu = () => { mobileMenu.classList.remove('open'); navToggle.setAttribute('aria-expanded','false'); };
+  navToggle.addEventListener('click', openMenu);
+  navClose.addEventListener('click', closeMenu);
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+
+  // scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => io.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('in'));
+  }
+
+  // demo appointment form
+  const apptForm = document.getElementById('apptForm');
+  const formSuccess = document.getElementById('formSuccess');
+  apptForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    formSuccess.classList.add('show');
+    formSuccess.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    apptForm.reset();
+  });
+</script>
+</body>
+</html>
